@@ -1,0 +1,106 @@
+/* Weekly performance + comparison pages (perf.html). Uses the tokens of style.css. */
+
+:root { --bad: #c62828; --bad-ink: #a4231d; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { --bad: #ff7b72; --bad-ink: #ff9a92; }
+}
+:root[data-theme="dark"] { --bad: #ff7b72; --bad-ink: #ff9a92; }
+
+.perf-hero { align-items: flex-end; }
+.perf-hero h2 { margin: 2px 0 4px; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); }
+.week-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.perf-source { margin: 0 0 10px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pr-title { color: var(--text-2); }
+.badge-mini { font-size: 11px; font-weight: 600; padding: 0 5px; border-radius: 4px;
+  background: color-mix(in srgb, var(--warning) 22%, transparent); color: var(--warning-ink); }
+.warn-note { color: var(--warning-ink); font-size: 13px; }
+.fine { font-size: 12px; color: var(--text-2); margin: 8px 0 0; }
+
+/* results tables */
+.table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.perf-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.perf-table th, .perf-table td { padding: 10px 14px; border-bottom: 1px solid var(--hairline); text-align: left; vertical-align: top; }
+.perf-table thead th { font-size: 12px; font-weight: 600; color: var(--text-2); background: var(--surface-2); white-space: nowrap; }
+.perf-table tbody tr:last-child th, .perf-table tbody tr:last-child td { border-bottom: 0; }
+.perf-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.perf-table tbody th { font-weight: 500; }
+.unit { color: var(--text-2); font-size: 12px; font-weight: 400; }
+.cfg { font-weight: 600; }
+.cfg-note { display: block; font-size: 12px; color: var(--text-2); font-weight: 400; margin-top: 2px; max-width: 46ch; }
+.tracked { font-size: 11px; font-weight: 600; color: var(--accent-ink); border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; }
+
+/* change badges: arrow + % + hidden word; colour only reinforces */
+.delta { font-size: 12px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.delta.good { color: var(--good-ink); }
+.delta.bad { color: var(--bad-ink); }
+.delta.flat { color: var(--text-2); }
+
+/* steps */
+.steps { margin: 0; padding-left: 22px; display: grid; gap: 12px; }
+.step { padding-left: 4px; }
+.step-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.step-title { font-weight: 500; }
+.step-open .step-title { color: var(--text-2); }
+.effects { margin: 6px 0 0; padding-left: 0; list-style: none; display: grid; gap: 4px; font-size: 13px; }
+.effects li { padding: 4px 8px; background: var(--surface-2); border-radius: 6px; }
+.effects .cfg { font-weight: 600; margin-right: 6px; }
+.sep { color: var(--text-2); }
+.step-note { margin: 4px 0 0; font-size: 13px; color: var(--text-2); }
+.empty-card { border: 1px dashed var(--border); border-radius: var(--radius); padding: 16px 18px; background: var(--surface); }
+.empty-card p { margin: 0 0 6px; }
+.plain { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--text-2); }
+
+/* compare */
+.perf-compare { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px;
+  padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.perf-compare-label { font-weight: 600; font-size: 14px; margin-right: 4px; }
+.perf-compare select { font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text); }
+.btn.disabled { opacity: .5; pointer-events: none; }
+.compare-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.compare-col { min-width: 0; }
+.compare-col h2 { font-size: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.side-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 4px;
+  background: var(--surface-2); color: var(--text-2); }
+.compare-col.after .side-tag { background: var(--accent-wash); color: var(--accent-ink); }
+.compare-col .cfg-note { display: none; }
+.key-points { margin: 0 0 14px; padding-left: 20px; display: grid; gap: 8px; }
+.all-steps summary { cursor: pointer; font-weight: 600; margin: 6px 0 10px; }
+.all-steps h3 { font-size: 14px; margin: 14px 0 8px; }
+@media (max-width: 820px) { .compare-cols { grid-template-columns: 1fr; } }
+
+/* project page: week header button */
+.perf-btn { margin-left: auto; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--accent); color: var(--accent-ink); text-decoration: none; white-space: nowrap; }
+.perf-btn:hover { background: var(--accent-wash); }
+.perf-btn.no-data { border-color: var(--border); color: var(--text-2); font-weight: 500; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* row headers inherit the overview's sortable <th> look; reset it */
+.perf-table tbody th { position: static; background: none; color: var(--text); font-size: 13px; text-transform: none;
+  letter-spacing: 0; font-weight: 500; white-space: normal; cursor: default; user-select: text; min-width: 15ch; }
+.perf-table thead th { cursor: default; user-select: text; }
+.perf-table thead th::after { content: none; }
+.delta-table td.num { line-height: 1.6; }
+
+/* side-by-side columns: compact tables, aligned headings */
+.compare-col { display: flex; flex-direction: column; }
+.compare-col h2 { margin: 0 0 6px; min-height: 28px; }
+.compare-col .perf-source { min-height: 3.2em; align-items: flex-start; }
+.compare-col .perf-table th, .compare-col .perf-table td { padding: 8px 10px; }
+.compare-col .perf-table thead th { white-space: normal; }
+.compare-col .perf-table tbody th { min-width: 12ch; }
+#cmp-form.bottom { margin-top: 28px; }
+/* grid children default to min-width:auto, which lets wide tables push past the column */
+.compare-cols > * { min-width: 0; }
+.perf-compare select { max-width: 100%; }
+.compare-col .perf-table { font-size: 13px; }
+.compare-col .perf-table th, .compare-col .perf-table td { padding: 8px 8px; }
+.compare-col .perf-table thead th { font-size: 11px; }
+/* style.css gives every td a min-width for the overview table; perf tables size to content */
+.perf-table td { min-width: 0; }
+.perf-table td.num { min-width: 7ch; }
+.table-scroll { position: relative; }   /* contain the sr-only caption so it cannot widen the page */
