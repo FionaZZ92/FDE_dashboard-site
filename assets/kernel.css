@@ -1,0 +1,100 @@
+/* Optimized kernels: overview section (index.html) and kernel page (kernel.html).
+   Uses the tokens of style.css; tables reuse perf.css. */
+
+/* ---- overview section: compact tiles; only the first few categories show until "Show all" ---- */
+.kernels-section { margin-top: 40px; }
+.kcats { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.kcat {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 12px 14px; min-height: 72px;
+  color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font: inherit; text-align: left;
+}
+.kcat:hover { text-decoration: none; border-color: var(--accent); background: var(--accent-wash); }
+.kcat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kcat-name { font-weight: 650; font-size: 14px; overflow-wrap: anywhere; }
+.kcat-n { font-size: 12px; color: var(--text-2); white-space: nowrap; }
+.kcat-stages { display: flex; flex-wrap: wrap; gap: 4px; }
+.kcat-more { align-items: center; justify-content: center; flex-direction: row; cursor: pointer; border-style: dashed;
+  font-weight: 600; font-size: 13px; color: var(--accent-ink); }
+
+/* ---- shared small badges ---- */
+.kbadge {
+  display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); white-space: nowrap;
+}
+.kbadge.shared { color: var(--accent-ink); border-color: currentColor; background: var(--accent-wash); }
+.kbadge.open { color: var(--warning-ink); }
+
+/* ---- kernel page ---- */
+.khero { margin-bottom: 16px; }
+.khero h2 { font-size: 24px; font-weight: 700; margin: 2px 0 4px; }
+.khero p { margin: 0; color: var(--text-2); max-width: 90ch; }
+.kfilters {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; display: grid; gap: 12px; box-shadow: var(--shadow);
+}
+.kf-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: start; }
+.kf-label { font-size: 12px; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; padding-top: 8px; }
+.kf-row .chips { margin-right: 0; }
+.kf-row .chip { height: 30px; font-size: 13px; }
+.chip .n { font-weight: 500; color: var(--text-2); font-size: 12px; }
+.chip[aria-pressed="true"] .n { color: inherit; }
+.chip.none { opacity: .45; }
+.kf-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.kf-controls select {
+  height: 34px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font: inherit; padding: 0 10px; cursor: pointer;
+}
+.kf-controls .search { flex: 1 1 220px; max-width: 360px; height: 34px; }
+.kresult { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 4px; font-size: 14px; color: var(--text-2); }
+
+.kgroup { margin-top: 28px; }
+.kgroup > h3 { font-size: 18px; font-weight: 650; margin-bottom: 12px; display: flex; align-items: baseline; gap: 8px; }
+.klist { display: grid; gap: 14px; }
+.kcard {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px 20px; box-shadow: var(--shadow); min-width: 0;
+}
+.kcard:target, .kcard.flash { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash); }
+.kcard-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.kcard h4 { font-size: 15px; font-weight: 650; line-height: 1.45; margin: 0 0 8px; overflow-wrap: anywhere; }
+.kcard h4 code { font-size: .88em; }
+.ksummary { margin: 0 0 12px; max-width: 110ch; }
+.kused { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; font-size: 13px; }
+.kused-label, .ksub { font-size: 12px; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; }
+.ksub { margin: 0 0 6px; }
+.kmodel {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px; font-weight: 550;
+}
+a.kmodel:hover { text-decoration: none; border-color: var(--accent); }
+.kmodel.sel { border-color: var(--accent); background: var(--accent-wash); color: var(--accent-ink); }
+.kmodel .muted { font-weight: 400; }
+
+.kres { font-size: 13px; }
+.kres td, .kres th { padding: 8px 12px; }
+.kres .kres-model { font-weight: 600; min-width: 16ch; }
+.kres .kres-model .muted { display: block; font-weight: 400; font-size: 12px; }
+.kres tr.first-of-model td, .kres tr.first-of-model th { border-top: 1px solid var(--border); }
+.kres tbody tr:first-child td, .kres tbody tr:first-child th { border-top: 0; }
+.kres tr.dim { opacity: .55; }
+.kres .metric { font-weight: 600; }
+.kres .cond { display: block; font-size: 12px; color: var(--text-2); max-width: 60ch; }
+.kres .nores { color: var(--text-2); font-style: italic; }
+.knote { margin: 8px 0 0; font-size: 12px; color: var(--text-2); }
+.kmore { margin-top: 12px; font-size: 13px; }
+.kmore summary { cursor: pointer; font-weight: 600; color: var(--text-2); }
+.kmore ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--text-2); max-width: 120ch; overflow-wrap: anywhere; }
+.ksources { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+
+@media (max-width: 640px) {
+  .kf-row { grid-template-columns: 1fr; gap: 4px; }
+  .kf-label { padding-top: 0; }
+  .kcard { padding: 14px; }
+}
+@media print { .kfilters { display: none; } .kcard { break-inside: avoid; box-shadow: none; } }
+
+/* long model names must wrap inside chips on narrow screens */
+.kf-row .chip { height: auto; min-height: 30px; padding: 4px 12px; max-width: 100%; text-align: left; overflow-wrap: anywhere; }
+.kf-row > * { min-width: 0; }
+.kmodel { max-width: 100%; overflow-wrap: anywhere; }
+.ksources .src-chip, .kres .src-chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
